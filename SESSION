@@ -1,0 +1,801 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquidity Revision — A-Level Business (Edexcel)</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+--ink: #0d1117;
+--paper: #f5f0e8;
+--accent: #e63946;
+--teal: #2a9d8f;
+--gold: #e9c46a;
+--pale: #f9f5ee;
+--card: #ffffff;
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–paper);
+color: var(–ink);
+min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+background: var(–ink);
+color: var(–paper);
+padding: 1.2rem 2rem;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky;
+top: 0;
+z-index: 100;
+}
+header h1 { font-family: ‘Syne’, sans-serif; font-size: 1.3rem; letter-spacing: .03em; }
+header span { font-size: .8rem; opacity: .6; }
+.badge {
+background: var(–accent);
+color: white;
+padding: .3rem .8rem;
+border-radius: 2rem;
+font-size: .75rem;
+font-weight: 500;
+letter-spacing: .05em;
+}
+
+/* ── PROGRESS BAR ── */
+#progress-bar {
+height: 4px;
+background: linear-gradient(90deg, var(–teal), var(–accent));
+width: 0%;
+transition: width .5s ease;
+}
+
+/* ── SECTION WRAPPER ── */
+.section {
+display: none;
+padding: 2.5rem 1.5rem;
+max-width: 860px;
+margin: 0 auto;
+animation: fadeIn .4s ease;
+}
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SECTION LABEL ── */
+.section-label {
+display: inline-flex;
+align-items: center;
+gap: .5rem;
+font-size: .72rem;
+font-weight: 500;
+letter-spacing: .12em;
+text-transform: uppercase;
+color: var(–teal);
+margin-bottom: .7rem;
+}
+.section-label svg { width: 14px; height: 14px; }
+
+/* ── HEADING ── */
+h2 {
+font-family: ‘Syne’, sans-serif;
+font-size: 2rem;
+font-weight: 800;
+line-height: 1.15;
+margin-bottom: 1.4rem;
+}
+h2 em { color: var(–accent); font-style: normal; }
+
+p { line-height: 1.75; margin-bottom: 1rem; font-size: 1rem; }
+
+/* ── CARDS ── */
+.card {
+background: var(–card);
+border-radius: 12px;
+padding: 1.4rem 1.6rem;
+margin-bottom: 1rem;
+border: 1.5px solid #e8e0d0;
+box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+.card h3 {
+font-family: ‘Syne’, sans-serif;
+font-size: 1.05rem;
+margin-bottom: .5rem;
+color: var(–ink);
+}
+.card p { margin-bottom: 0; font-size: .95rem; }
+
+/* ── FORMULA BOX ── */
+.formula {
+background: var(–ink);
+color: var(–gold);
+border-radius: 10px;
+padding: 1.2rem 1.8rem;
+font-family: ‘Syne’, sans-serif;
+font-size: 1.1rem;
+letter-spacing: .03em;
+margin: 1.2rem 0;
+display: flex;
+align-items: center;
+gap: 1rem;
+flex-wrap: wrap;
+}
+.formula .label { font-size: .75rem; color: rgba(255,255,255,.5); letter-spacing: .1em; text-transform: uppercase; }
+
+/* ── HIGHLIGHT BOX ── */
+.highlight {
+border-left: 4px solid var(–accent);
+background: #fff5f5;
+padding: 1rem 1.2rem;
+border-radius: 0 8px 8px 0;
+margin: 1rem 0;
+font-size: .95rem;
+}
+
+/* ── TIMER ── */
+.timer-wrap {
+text-align: center;
+margin: 1.2rem 0;
+}
+#timer-display {
+font-family: ‘Syne’, sans-serif;
+font-size: 3.5rem;
+font-weight: 800;
+color: var(–teal);
+line-height: 1;
+}
+#timer-display.urgent { color: var(–accent); }
+.timer-label { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: #999; margin-top: .3rem; }
+
+/* ── QUIZ ── */
+.quiz-question {
+font-family: ‘Syne’, sans-serif;
+font-size: 1.15rem;
+font-weight: 700;
+margin-bottom: 1rem;
+line-height: 1.4;
+}
+.options { display: grid; gap: .7rem; }
+.option-btn {
+background: white;
+border: 2px solid #e0d8c8;
+border-radius: 10px;
+padding: .85rem 1.2rem;
+text-align: left;
+font-family: ‘DM Sans’, sans-serif;
+font-size: .95rem;
+cursor: pointer;
+transition: all .2s;
+display: flex;
+align-items: center;
+gap: .8rem;
+}
+.option-btn:hover { border-color: var(–teal); background: #f0faf8; transform: translateX(4px); }
+.option-btn .opt-letter {
+width: 28px; height: 28px;
+background: var(–ink);
+color: var(–paper);
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-family: ‘Syne’, sans-serif;
+font-size: .8rem;
+font-weight: 700;
+flex-shrink: 0;
+}
+.option-btn.correct { border-color: var(–teal); background: #e8f8f5; }
+.option-btn.correct .opt-letter { background: var(–teal); }
+.option-btn.wrong { border-color: var(–accent); background: #fff0f0; }
+.option-btn.wrong .opt-letter { background: var(–accent); }
+.option-btn:disabled { cursor: default; transform: none; }
+
+.feedback-box {
+display: none;
+margin-top: 1rem;
+padding: 1rem 1.2rem;
+border-radius: 10px;
+font-size: .95rem;
+line-height: 1.6;
+}
+.feedback-box.show { display: block; animation: fadeIn .3s ease; }
+.feedback-box.correct-fb { background: #e8f8f5; border: 1.5px solid var(–teal); }
+.feedback-box.wrong-fb { background: #fff0f0; border: 1.5px solid var(–accent); }
+
+.quiz-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2rem; }
+.score-pill {
+background: var(–ink);
+color: var(–gold);
+font-family: ‘Syne’, sans-serif;
+font-size: .85rem;
+padding: .35rem .9rem;
+border-radius: 2rem;
+}
+
+/* ── ACTIVITY ── */
+.scenario-box {
+background: var(–ink);
+color: var(–paper);
+border-radius: 12px;
+padding: 1.5rem;
+margin-bottom: 1.2rem;
+}
+.scenario-box h3 { font-family: ‘Syne’, sans-serif; font-size: 1.1rem; margin-bottom: .7rem; color: var(–gold); }
+.scenario-box p { font-size: .93rem; line-height: 1.7; margin-bottom: .5rem; }
+.data-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: .8rem; }
+.data-chip {
+background: rgba(255,255,255,.1);
+border: 1px solid rgba(255,255,255,.2);
+border-radius: 8px;
+padding: .5rem .9rem;
+font-size: .85rem;
+}
+.data-chip strong { color: var(–gold); display: block; font-family: ‘Syne’, sans-serif; font-size: 1rem; }
+
+.reveal-btn {
+background: transparent;
+border: 2px solid var(–teal);
+color: var(–teal);
+padding: .6rem 1.4rem;
+border-radius: 8px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: .9rem;
+cursor: pointer;
+transition: all .2s;
+margin-top: .8rem;
+}
+.reveal-btn:hover { background: var(–teal); color: white; }
+
+.answer-reveal { display: none; margin-top: .8rem; }
+.answer-reveal.show { display: block; animation: fadeIn .3s ease; }
+
+/* ── EXAM Q ── */
+.exam-marks {
+display: inline-block;
+background: var(–accent);
+color: white;
+font-family: ‘Syne’, sans-serif;
+font-size: .8rem;
+padding: .25rem .7rem;
+border-radius: 2rem;
+margin-left: .5rem;
+vertical-align: middle;
+}
+.mark-scheme { display: none; }
+.mark-scheme.show { display: block; animation: fadeIn .3s ease; }
+.mark-scheme ul { margin: .5rem 0 0 1.2rem; }
+.mark-scheme li { margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.mark-scheme li::marker { color: var(–teal); }
+
+textarea {
+width: 100%;
+border: 2px solid #e0d8c8;
+border-radius: 10px;
+padding: 1rem;
+font-family: ‘DM Sans’, sans-serif;
+font-size: .95rem;
+line-height: 1.6;
+resize: vertical;
+min-height: 120px;
+background: white;
+transition: border .2s;
+margin: .8rem 0;
+}
+textarea:focus { outline: none; border-color: var(–teal); }
+
+/* ── STRETCH ── */
+.stretch-chips { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+.stretch-chip {
+background: var(–gold);
+color: var(–ink);
+font-size: .82rem;
+font-weight: 500;
+padding: .35rem .9rem;
+border-radius: 2rem;
+font-family: ‘Syne’, sans-serif;
+}
+
+/* ── BUTTONS ── */
+.btn {
+background: var(–ink);
+color: var(–paper);
+border: none;
+padding: .9rem 2rem;
+border-radius: 10px;
+font-family: ‘Syne’, sans-serif;
+font-size: .95rem;
+font-weight: 700;
+cursor: pointer;
+transition: all .2s;
+display: inline-flex;
+align-items: center;
+gap: .5rem;
+letter-spacing: .02em;
+}
+.btn:hover { background: var(–teal); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(42,157,143,.3); }
+.btn.secondary {
+background: transparent;
+border: 2px solid var(–ink);
+color: var(–ink);
+}
+.btn.secondary:hover { background: var(–ink); color: var(–paper); }
+
+.btn-row { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; align-items: center; }
+
+/* ── NAV DOTS ── */
+.nav-dots {
+display: flex;
+justify-content: center;
+gap: .5rem;
+padding: 1.5rem;
+}
+.dot {
+width: 8px; height: 8px;
+border-radius: 50%;
+background: #ccc;
+transition: all .3s;
+cursor: pointer;
+}
+.dot.active { background: var(–ink); width: 24px; border-radius: 4px; }
+.dot.done { background: var(–teal); }
+
+/* ── RESULTS ── */
+.result-score {
+font-family: ‘Syne’, sans-serif;
+font-size: 5rem;
+font-weight: 800;
+text-align: center;
+color: var(–teal);
+line-height: 1;
+margin: 1rem 0;
+}
+.result-label { text-align: center; font-size: 1.1rem; color: #666; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+h2 { font-size: 1.5rem; }
+#timer-display { font-size: 2.5rem; }
+.btn { padding: .8rem 1.4rem; font-size: .88rem; }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>📊 DeenSoul Edu &nbsp;/&nbsp; <span>A-Level Business</span></h1>
+<span class="badge">Edexcel</span>
+</header>
+<div id="progress-bar"></div>
+
+<!-- ─── SECTION 0: INTRO ─── -->
+
+<div class="section active" id="sec-0">
+<div class="section-label">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+Session Overview · 15–20 mins
+</div>
+<h2>Today we're covering<br><em>Liquidity</em></h2>
+<p>By the end of this session you'll be able to define liquidity and the two key ratios, calculate and interpret them, and apply them to a real exam scenario.</p>
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:.8rem; margin: 1.2rem 0;">
+<div class="card">
+<h3>🎯 Step 1</h3>
+<p>2–3 min explanation</p>
+</div>
+<div class="card">
+<h3>⚡ Step 2</h3>
+<p>Interactive quiz</p>
+</div>
+<div class="card">
+<h3>🧮 Step 3</h3>
+<p>Calculation activity</p>
+</div>
+<div class="card">
+<h3>📝 Step 4</h3>
+<p>Exam-style question</p>
+</div>
+<div class="card">
+<h3>🚀 Step 5</h3>
+<p>Stretch challenge</p>
+</div>
+</div>
+<div class="btn-row">
+<button class="btn" onclick="goTo(1)">Let's go →</button>
+</div>
+</div>
+
+<!-- ─── SECTION 1: EXPLANATION ─── -->
+
+<div class="section" id="sec-1">
+<div class="section-label">Step 1 · Explanation · 2–3 mins</div>
+<h2>What is <em>Liquidity?</em></h2>
+
+<p>Liquidity refers to a business's ability to meet its <strong>short-term debts</strong> using its <strong>current assets</strong>. A business can be profitable on paper but still fail if it runs out of cash to pay its bills — this is called <em>insolvency</em>.</p>
+
+<div class="card">
+<h3>Current Assets vs Current Liabilities</h3>
+<p><strong>Current assets</strong> — things convertible to cash within 12 months: cash, trade receivables (debtors), inventory.<br>
+<strong>Current liabilities</strong> — debts due within 12 months: trade payables (creditors), overdrafts, short-term loans.</p>
+</div>
+
+<p>Edexcel expects you to know two ratios:</p>
+
+<div class="formula">
+<div>
+<div class="label">Current Ratio</div>
+Current Assets ÷ Current Liabilities
+</div>
+</div>
+<div class="formula">
+<div>
+<div class="label">Acid Test Ratio (Quick Ratio)</div>
+(Current Assets − Inventory) ÷ Current Liabilities
+</div>
+</div>
+
+<div class="highlight">
+💡 <strong>Key thresholds:</strong> A current ratio of <strong>1.5–2:1</strong> is generally considered healthy. Acid test should ideally be <strong>≥ 1:1</strong>. Below 1 means current liabilities exceed liquid assets — a warning sign!
+</div>
+
+<p>Inventory is removed in the acid test because it's the <em>least liquid</em> current asset — it can't always be converted to cash quickly.</p>
+
+<div class="btn-row">
+<button class="btn secondary" onclick="goTo(0)">← Back</button>
+<button class="btn" onclick="goTo(2)">Quiz time! →</button>
+</div>
+</div>
+
+<!-- ─── SECTION 2: QUIZ ─── -->
+
+<div class="section" id="sec-2">
+<div class="section-label">Step 2 · Quick-fire Quiz · 3–5 mins</div>
+<h2>How well do you <em>know it?</em></h2>
+<p style="font-size:.9rem; color:#666; margin-bottom:1.4rem;">5 questions — tap your answer, get instant feedback.</p>
+
+<div id="quiz-container"></div>
+
+<div class="nav-dots" id="quiz-dots"></div>
+
+<div class="btn-row" id="quiz-btn-row" style="display:none;">
+<button class="btn" onclick="goTo(3)">Next: Activity →</button>
+</div>
+</div>
+
+<!-- ─── SECTION 3: ACTIVITY ─── -->
+
+<div class="section" id="sec-3">
+<div class="section-label">Step 3 · Calculation Activity · 5 mins</div>
+<h2>Apply it to a <em>Real Business</em></h2>
+
+<div class="scenario-box">
+<h3>🛒 Scenario: FreshBite Ltd</h3>
+<p>FreshBite Ltd is a food distribution company. Here is an extract from their balance sheet for the year ending 31 March 2024.</p>
+<div class="data-row">
+<div class="data-chip"><strong>£420,000</strong> Cash & Equivalents</div>
+<div class="data-chip"><strong>£180,000</strong> Trade Receivables</div>
+<div class="data-chip"><strong>£250,000</strong> Inventory</div>
+<div class="data-chip"><strong>£550,000</strong> Trade Payables</div>
+<div class="data-chip"><strong>£100,000</strong> Short-term Loan</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Task A — Calculate the Current Ratio</h3>
+<p>Total current assets = £420k + £180k + £250k = <strong>£850,000</strong><br>
+Total current liabilities = £550k + £100k = <strong>£650,000</strong></p>
+<button class="reveal-btn" onclick="reveal('ans-a')">Show answer</button>
+<div class="answer-reveal" id="ans-a">
+<div class="highlight">
+<strong>Current Ratio = £850,000 ÷ £650,000 = <span style="color:var(--teal)">1.31 : 1</span></strong><br>
+<em>Below the ideal range of 1.5–2:1. FreshBite may struggle to pay short-term debts comfortably.</em>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Task B — Calculate the Acid Test Ratio</h3>
+<p>Remove inventory from current assets: £850k − £250k = <strong>£600,000</strong></p>
+<button class="reveal-btn" onclick="reveal('ans-b')">Show answer</button>
+<div class="answer-reveal" id="ans-b">
+<div class="highlight">
+<strong>Acid Test = £600,000 ÷ £650,000 = <span style="color:var(--accent)">0.92 : 1</span></strong><br>
+<em>Below 1:1 — FreshBite cannot cover current liabilities without selling inventory. This is a liquidity risk, particularly significant in a food business where stock may have a short shelf life.</em>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Task C — Discuss (with a partner)</h3>
+<p>What actions could FreshBite take to improve its liquidity position? Think of at least <strong>two</strong> strategies.</p>
+<button class="reveal-btn" onclick="reveal('ans-c')">Show suggestions</button>
+<div class="answer-reveal" id="ans-c">
+<div class="highlight">
+✅ <strong>Possible answers:</strong><br>
+• Reduce inventory levels (lean stock management)<br>
+• Chase trade receivables more quickly (improve debtor days)<br>
+• Negotiate extended payment terms with suppliers<br>
+• Arrange an overdraft facility as a buffer<br>
+• Sell non-essential assets
+</div>
+</div>
+</div>
+
+<div class="btn-row">
+<button class="btn secondary" onclick="goTo(2)">← Back</button>
+<button class="btn" onclick="goTo(4)">Exam question →</button>
+</div>
+</div>
+
+<!-- ─── SECTION 4: EXAM QUESTION ─── -->
+
+<div class="section" id="sec-4">
+<div class="section-label">Step 4 · Exam-style Question · 3–4 mins</div>
+<h2>Write your <em>answer</em></h2>
+
+<div class="card">
+<p class="quiz-question">
+Using the data from FreshBite Ltd, analyse the liquidity position of the business.
+<span class="exam-marks">6 marks</span>
+</p>
+<p style="font-size:.85rem; color:#888;">You should: calculate both ratios, interpret them, and analyse the implications for the business.</p>
+<textarea placeholder="Write your answer here..."></textarea>
+</div>
+
+<button class="reveal-btn" onclick="reveal('mark-scheme')">Show mark scheme</button>
+
+<div class="answer-reveal mark-scheme" id="mark-scheme">
+<div class="card" style="border-color: var(--teal);">
+<h3 style="color:var(--teal);">📋 Mark Scheme (6 marks)</h3>
+<p style="font-size:.85rem; color:#666; margin-bottom:.8rem;">Award marks for knowledge (K), application (Ap), and analysis (An).</p>
+<ul>
+<li><strong>[K]</strong> Correct definition of current ratio and/or acid test ratio.</li>
+<li><strong>[Ap]</strong> Correct calculation of current ratio = 1.31:1</li>
+<li><strong>[Ap]</strong> Correct calculation of acid test = 0.92:1</li>
+<li><strong>[An]</strong> Current ratio is below the ideal range of 1.5–2:1, suggesting a potential short-term liquidity risk.</li>
+<li><strong>[An]</strong> Acid test below 1:1 indicates FreshBite cannot cover current liabilities from liquid assets alone — relies on selling inventory.</li>
+<li><strong>[An]</strong> Contextualised analysis: as a food distributor, inventory may not be easily or quickly convertible (perishables), making this particularly concerning.</li>
+</ul>
+<div class="highlight" style="margin-top:.8rem;">
+<strong>Top tip:</strong> Edexcel rewards answers that <em>evaluate</em> — don't just calculate, explain what the numbers <em>mean</em> for the business.
+</div>
+</div>
+</div>
+
+<div class="btn-row">
+<button class="btn secondary" onclick="goTo(3)">← Back</button>
+<button class="btn" onclick="goTo(5)">Stretch challenge →</button>
+</div>
+</div>
+
+<!-- ─── SECTION 5: STRETCH ─── -->
+
+<div class="section" id="sec-5">
+<div class="section-label">Step 5 · Stretch & Challenge</div>
+<h2>Ready to go <em>further?</em></h2>
+
+<div class="stretch-chips">
+<span class="stretch-chip">Evaluation</span>
+<span class="stretch-chip">Critical thinking</span>
+<span class="stretch-chip">Real-world links</span>
+</div>
+
+<div class="card">
+<h3>🔥 Challenge 1 — Evaluate</h3>
+<p>A business has a current ratio of 3.5:1. A shareholder says this is great news. A financial analyst disagrees. <strong>Who do you agree with, and why?</strong></p>
+<button class="reveal-btn" onclick="reveal('str-1')">Show thinking points</button>
+<div class="answer-reveal" id="str-1">
+<div class="highlight">
+The analyst may have a point. A <em>very high</em> ratio could suggest the business is holding too much idle cash or excess inventory — money that isn't being invested productively. High liquidity can indicate poor working capital management or missed investment opportunities. The ideal is a balance, not simply "more is better."
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>🔥 Challenge 2 — Context matters</h3>
+<p>Why might a supermarket chain (e.g., Tesco) consistently operate with an acid test ratio below 1:1 without it being a major concern?</p>
+<button class="reveal-btn" onclick="reveal('str-2')">Show thinking points</button>
+<div class="answer-reveal" id="str-2">
+<div class="highlight">
+Supermarkets receive <em>cash at the point of sale</em> but pay suppliers on credit (30–60 day terms). This means their cash inflows are almost continuous, so a low acid test ratio is normal and manageable. Liquidity ratios must always be interpreted in context of the industry and business model.
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>🔥 Challenge 3 — Evaluation question</h3>
+<p style="font-size:.93rem;">"Improving liquidity is always the most important priority for a struggling business." <strong>To what extent do you agree?</strong> <span class="exam-marks">16 marks</span></p>
+<p style="font-size:.82rem; color:#888; margin-top:.5rem;">Use this as a homework task or timed class discussion. Consider: profitability vs liquidity, opportunity cost, stakeholder perspectives.</p>
+</div>
+
+<div class="btn-row">
+<button class="btn secondary" onclick="goTo(4)">← Back</button>
+<button class="btn" onclick="goTo(6)">🎉 Finish session</button>
+</div>
+</div>
+
+<!-- ─── SECTION 6: END ─── -->
+
+<div class="section" id="sec-6">
+<div class="section-label">Session complete!</div>
+<h2>Great work <em>today! 🎉</em></h2>
+<div class="result-score" id="final-score">—</div>
+<div class="result-label" id="final-label">Quiz score</div>
+
+<div class="card" style="margin-top:1.5rem;">
+<h3>📚 Key takeaways</h3>
+<p>✅ Liquidity = ability to meet short-term obligations<br>
+✅ Current Ratio = CA ÷ CL (ideal: 1.5–2:1)<br>
+✅ Acid Test = (CA − Inventory) ÷ CL (ideal: ≥1:1)<br>
+✅ Always interpret ratios in business context<br>
+✅ High liquidity can also be a problem (opportunity cost)</p>
+</div>
+
+<div class="highlight">
+<strong>Next steps:</strong> Practice past Edexcel papers — Unit 3/Theme 3 financial statements. Focus on 6 and 9 mark "analyse" questions where you apply ratios to a case study.
+</div>
+
+<div class="btn-row">
+<button class="btn" onclick="restart()">↩ Restart session</button>
+</div>
+</div>
+
+<script>
+// ── QUIZ DATA ──
+const questions = [
+{
+q: "What does liquidity measure for a business?",
+opts: [
+"Long-term profitability",
+"Ability to meet short-term debts",
+"Return on capital employed",
+"Employee productivity"
+],
+correct: 1,
+explain: "Liquidity specifically measures whether a business has enough short-term assets to cover its short-term liabilities — it's about survival in the near term."
+},
+{
+q: "Which formula correctly calculates the acid test ratio?",
+opts: [
+"Current Assets ÷ Current Liabilities",
+"(Current Assets + Inventory) ÷ Current Liabilities",
+"(Current Assets − Inventory) ÷ Current Liabilities",
+"Net Assets ÷ Current Liabilities"
+],
+correct: 2,
+explain: "The acid test removes inventory because it's the least liquid current asset — it can't always be converted to cash quickly."
+},
+{
+q: "A business has a current ratio of 0.8:1. What does this suggest?",
+opts: [
+"The business is highly profitable",
+"Current liabilities exceed current assets — liquidity risk",
+"The business has too much cash",
+"The business is overtrading successfully"
+],
+correct: 1,
+explain: "A ratio below 1:1 means current liabilities are greater than current assets. The business may struggle to pay short-term debts — a significant warning sign."
+},
+{
+q: "Why might a very HIGH current ratio (e.g. 4:1) actually be a concern?",
+opts: [
+"It means the business owes too much",
+"It could indicate poor working capital management or idle cash",
+"It suggests the business is unprofitable",
+"It means inventory levels are too low"
+],
+correct: 1,
+explain: "Excess cash or inventory ties up resources that could be invested elsewhere. Edexcel rewards students who evaluate rather than assuming 'higher is always better'."
+},
+{
+q: "Which of the following would IMPROVE a business's acid test ratio?",
+opts: [
+"Taking out a new short-term loan",
+"Purchasing more inventory",
+"Collecting trade receivables (debtors) more quickly",
+"Increasing credit terms given to customers"
+],
+correct: 2,
+explain: "Collecting debtors faster turns receivables into cash — a liquid asset — without changing current liabilities, improving the ratio. Options A and B both worsen it."
+}
+];
+
+let current = 0;
+let score = 0;
+let answered = [];
+
+function buildQuiz() {
+const container = document.getElementById('quiz-container');
+const dotsEl = document.getElementById('quiz-dots');
+container.innerHTML = '';
+dotsEl.innerHTML = '';
+
+// dots
+questions.forEach((_, i) => {
+const d = document.createElement('div');
+d.className = 'dot' + (i === current ? ' active' : '') + (answered[i] !== undefined ? ' done' : '');
+d.onclick = () => { /* read-only nav */ };
+dotsEl.appendChild(d);
+});
+
+const q = questions[current];
+const letters = ['A','B','C','D'];
+
+container.innerHTML = `
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;">
+<span style="font-size:.8rem;color:#999;letter-spacing:.08em;text-transform:uppercase;">Question ${current+1} of ${questions.length}</span>
+<span class="score-pill">Score: ${score}/${questions.length}</span>
+</div>
+<p class="quiz-question">${q.q}</p>
+<div class="options">
+${q.opts.map((opt,i) => `
+<button class="option-btn ${answered[current] !== undefined ? (i===q.correct ? 'correct' : (answered[current]===i ? 'wrong' : '')) : ''}"
+onclick="answer(${i})" ${answered[current] !== undefined ? 'disabled' : ''}>
+<span class="opt-letter">${letters[i]}</span>
+${opt}
+</button>
+`).join('')}
+</div>
+<div class="feedback-box ${answered[current] !== undefined ? 'show ' + (answered[current]===q.correct ? 'correct-fb' : 'wrong-fb') : ''}" id="feedback">
+${answered[current] !== undefined ? (answered[current]===q.correct ? '✅ ' : '❌ ') + q.explain : ''}
+</div>
+<div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+${answered[current] !== undefined && current < questions.length-1 ? `<button class="btn" onclick="nextQ()">Next →</button>` : ''}
+${answered[current] !== undefined && current === questions.length-1 ? `<button class="btn" onclick="finishQuiz()">See results →</button>` : ''}
+</div>
+</div>
+`;
+}
+
+function answer(idx) {
+if (answered[current] !== undefined) return;
+answered[current] = idx;
+if (idx === questions[current].correct) score++;
+buildQuiz();
+}
+
+function nextQ() {
+if (current < questions.length - 1) { current++; buildQuiz(); }
+}
+
+function finishQuiz() {
+document.getElementById('quiz-btn-row').style.display = 'flex';
+document.getElementById('final-score').textContent = `${score}/${questions.length}`;
+const labels = ['Keep reviewing — you\'ve got this!', 'Good start — keep going!', 'Solid work!', 'Great understanding!', 'Excellent — well done!', 'Outstanding! 🌟'];
+document.getElementById('final-label').textContent = labels[Math.min(score, 5)];
+}
+
+// ── REVEAL ──
+function reveal(id) {
+const el = document.getElementById(id);
+el.classList.toggle('show');
+}
+
+// ── NAVIGATION ──
+const totalSecs = [0, 1, 2, 3, 4, 5, 6];
+function goTo(n) {
+document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+document.getElementById('sec-' + n).classList.add('active');
+window.scrollTo(0, 0);
+const pct = Math.round((n / 6) * 100);
+document.getElementById('progress-bar').style.width = pct + '%';
+}
+
+function restart() {
+current = 0; score = 0; answered = [];
+document.querySelectorAll('textarea').forEach(t => t.value = '');
+document.querySelectorAll('.answer-reveal').forEach(el => el.classList.remove('show'));
+document.getElementById('quiz-btn-row').style.display = 'none';
+goTo(0);
+buildQuiz();
+}
+
+// ── INIT ──
+buildQuiz();
+</script>
+
+</body>
+</html>
